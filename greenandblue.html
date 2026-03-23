@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Green And Blue | Ecosistema Empresarial Estratégico</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          animation: {
+            'spin-slow': 'spin 20s linear infinite',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            }
+          },
+          fontFamily: {
+            sans: ['Inter','ui-sans-serif','system-ui','-apple-system','sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+
+    /* ── PAGE ROUTING ── Simple show/hide, zero opacity tricks */
+    .page { display: none !important; }
+    .page.active { display: block !important; }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #0A192F; border-radius: 99px; }
+
+    /* ── SELECT ARROW ── */
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+    }
+
+    /* ── TIMELINE ── */
+    .tl-item { position: relative; }
+    .tl-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 15px; top: 38px; bottom: -20px;
+      width: 2px; background: #e2e8f0;
+    }
+
+    /* ── NAVBAR ── */
+    .nav-glass {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(226,232,240,0.8);
+      box-shadow: 0 1px 12px rgba(0,0,0,0.06);
+    }
+    .nav-clear { background: transparent; }
+
+    /* ── PARTICLES ── */
+    .particle {
+      position: absolute; border-radius: 50%;
+      background: rgba(46,204,113,0.18);
+      animation: pfloat linear infinite;
+    }
+    @keyframes pfloat {
+      0%   { transform: translateY(0) scale(0); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.8; }
+      100% { transform: translateY(-100vh) scale(1.4); opacity: 0; }
+    }
+
+    /* ── CARD ── */
+    .card-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .card-lift:hover { transform: translateY(-6px); box-shadow: 0 20px 56px rgba(0,0,0,0.1); }
+
+    /* ── IMG ZOOM ── */
+    .img-zoom { overflow: hidden; }
+    .img-zoom img { transition: transform 0.7s ease; }
+    .img-zoom:hover img { transform: scale(1.07); }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900">
+
+<!-- ══════════════════ NAVBAR ══════════════════ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 py-4 nav-clear">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <a href="#" onclick="go('home');return false;" class="flex items-center gap-2.5 group">
+      <div class="w-10 h-10 bg-[#0A192F] rounded-xl flex items-center justify-center transition-transform group-hover:scale-110 shadow-lg flex-shrink-0">
+        <div class="w-4 h-4 bg-[#2ECC71] rounded-full"></div>
+      </div>
+      <span id="navText" class="text-xl font-bold tracking-tight text-white transition-colors">
+        GREEN <span class="text-[#2ECC71]">AND</span> BLUE
+      </span>
+    </a>
+
+    <div class="hidden md:flex items-center gap-1">
+      <a href="#" onclick="go('home');return false;"      data-nav="home"      class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-slate-100 hover:text-[#2ECC71] text-slate-600">Inicio</a>
+      <a href="#" onclick="go('marketing');return false;" data-nav="marketing" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-slate-100 hover:text-[#2ECC71] text-slate-600">Marketing</a>
+      <a href="#" onclick="go('solutions');return false;" data-nav="solutions"  class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-slate-100 hover:text-[#2ECC71] text-slate-600">Soluciones</a>
+      <a href="#" onclick="go('ecosystem');return false;" data-nav="ecosystem"  class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-slate-100 hover:text-[#2ECC71] text-slate-600">Ecosistema</a>
+      <a href="#" onclick="go('contact');return false;"
+         class="ml-4 bg-[#0A192F] text-white px-5 py-2.5 rounded-full text-sm font-semibold flex items-center gap-2 hover:bg-[#162a4a] transition-all hover:scale-105 shadow-md">
+        Contacto Estratégico
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+
+    <button class="md:hidden p-2 rounded-lg hover:bg-slate-100 text-slate-600 transition-colors" onclick="toggleMenu()">
+      <svg id="iMenu"  class="w-6 h-6"        fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg id="iClose" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <div id="mobileMenu" class="hidden absolute top-full left-0 right-0 bg-white border-b border-slate-200 p-6 flex-col gap-2 md:hidden shadow-xl">
+    <a href="#" onclick="go('home');closeMobileMenu();return false;"      class="text-base font-medium py-3 px-4 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-[#2ECC71]">Inicio</a>
+    <a href="#" onclick="go('marketing');closeMobileMenu();return false;" class="text-base font-medium py-3 px-4 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-[#2ECC71]">Marketing</a>
+    <a href="#" onclick="go('solutions');closeMobileMenu();return false;"  class="text-base font-medium py-3 px-4 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-[#2ECC71]">Soluciones</a>
+    <a href="#" onclick="go('ecosystem');closeMobileMenu();return false;"  class="text-base font-medium py-3 px-4 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-[#2ECC71]">Ecosistema</a>
+    <a href="#" onclick="go('contact');closeMobileMenu();return false;"   class="mt-2 bg-[#0A192F] text-white px-6 py-3 rounded-xl text-center font-bold hover:bg-[#162a4a]">Contacto Estratégico</a>
+  </div>
+</nav>
+
+<!-- ══════════════════ HOME ══════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="relative h-screen flex items-center overflow-hidden bg-[#0A192F]">
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1920" alt="" class="w-full h-full object-cover opacity-25"/>
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-r from-[#0A192F] via-[#0A192F]/88 to-[#0A192F]/40 z-10"></div>
+    <div class="absolute inset-0 z-10 opacity-[0.04]" style="background-image:linear-gradient(rgba(255,255,255,1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,1) 1px,transparent 1px);background-size:60px 60px"></div>
+
+    <div class="particle w-3 h-3" style="left:8%;bottom:0;animation-duration:12s;animation-delay:0s"></div>
+    <div class="particle w-2 h-2" style="left:22%;bottom:0;animation-duration:9s;animation-delay:2s"></div>
+    <div class="particle w-4 h-4" style="left:40%;bottom:0;animation-duration:15s;animation-delay:4s"></div>
+    <div class="particle w-2 h-2" style="left:58%;bottom:0;animation-duration:11s;animation-delay:1s"></div>
+    <div class="particle w-3 h-3" style="left:76%;bottom:0;animation-duration:13s;animation-delay:3s"></div>
+    <div class="particle w-2 h-2" style="left:90%;bottom:0;animation-duration:10s;animation-delay:5s"></div>
+
+    <div class="relative z-20 max-w-7xl mx-auto px-6 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#2ECC71]/10 border border-[#2ECC71]/30 text-[#2ECC71] text-xs font-bold uppercase tracking-widest mb-8">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2ECC71] opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-[#2ECC71]"></span>
+            </span>
+            Ecosistema Empresarial Estratégico
+          </div>
+          <h1 class="text-5xl md:text-7xl font-black text-white mb-6 leading-[1.02] tracking-tight">
+            De Fundador a<br><span class="text-[#2ECC71]">Visionario</span><br>de Holding.
+          </h1>
+          <p class="text-lg md:text-xl text-slate-300 mb-10 leading-relaxed max-w-lg">
+            Green And Blue no es solo una agencia. Es la base de un ecosistema interconectado donde las empresas escalan, se profesionalizan y generan sinergias estratégicas.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="#" onclick="go('contact');return false;" class="bg-[#2ECC71] text-[#0A192F] px-8 py-4 rounded-xl font-bold text-base flex items-center justify-center gap-2 hover:bg-[#27AE60] transition-all hover:-translate-y-1 shadow-lg shadow-[#2ECC71]/25">
+              Iniciar Evolución
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="#" onclick="go('ecosystem');return false;" class="bg-white/5 border border-white/15 backdrop-blur-sm text-white px-8 py-4 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-white/10 hover:border-white/30 transition-all">
+              Ver Ecosistema
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Floating Cards -->
+        <div class="hidden lg:flex flex-col gap-4 items-end">
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 w-64 animate-float">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 bg-[#2ECC71]/20 rounded-xl flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#2ECC71]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/></svg>
+              </div>
+              <div>
+                <div class="text-white font-bold text-sm">Crecimiento</div>
+                <div class="text-[#2ECC71] text-xs font-semibold">+145% YoY</div>
+              </div>
+            </div>
+            <div class="h-1.5 bg-white/10 rounded-full overflow-hidden">
+              <div class="h-full bg-[#2ECC71] rounded-full" style="width:73%"></div>
+            </div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 w-64 animate-float" style="animation-delay:-2s">
+            <div class="flex items-center gap-3 mb-1">
+              <div class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+              </div>
+              <div>
+                <div class="text-white font-bold text-sm">Red G&B</div>
+                <div class="text-slate-300 text-xs">6 Unidades activas</div>
+              </div>
+            </div>
+            <div class="mt-3 grid grid-cols-3 gap-1">
+              <div class="h-6 bg-[#2ECC71]/40 rounded-md"></div>
+              <div class="h-6 bg-[#2ECC71]/60 rounded-md"></div>
+              <div class="h-6 bg-[#2ECC71] rounded-md"></div>
+            </div>
+          </div>
+          <div class="bg-[#2ECC71] rounded-2xl p-5 w-64 animate-float" style="animation-delay:-4s">
+            <div class="text-[#0A192F] font-black text-2xl">3-5 Años</div>
+            <div class="text-[#0A192F]/80 text-sm font-medium mt-1">Proyección de Grupo Empresarial</div>
+            <div class="mt-3 flex gap-2">
+              <div class="w-2 h-2 bg-[#0A192F]/30 rounded-full"></div>
+              <div class="w-2 h-2 bg-[#0A192F]/50 rounded-full"></div>
+              <div class="w-2 h-2 bg-[#0A192F] rounded-full"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2">
+      <span class="text-slate-400 text-xs font-medium uppercase tracking-widest">Scroll</span>
+      <div class="w-5 h-9 rounded-full border-2 border-slate-600 flex justify-center p-1 animate-bounce">
+        <div class="w-1 h-2 bg-[#2ECC71] rounded-full"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <section class="bg-white border-y border-slate-100 py-10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-0">
+        <div class="text-center px-8"><div class="text-4xl font-black text-[#0A192F] mb-1">6+</div><div class="text-slate-400 text-xs font-semibold uppercase tracking-widest">Unidades de Negocio</div></div>
+        <div class="text-center px-8 md:border-l border-slate-100"><div class="text-4xl font-black text-[#0A192F] mb-1">100%</div><div class="text-slate-400 text-xs font-semibold uppercase tracking-widest">Visión Estructural</div></div>
+        <div class="text-center px-8 md:border-l border-slate-100"><div class="text-4xl font-black text-[#2ECC71] mb-1">∞</div><div class="text-slate-400 text-xs font-semibold uppercase tracking-widest">Sinergias</div></div>
+        <div class="text-center px-8 md:border-l border-slate-100"><div class="text-4xl font-black text-[#0A192F] mb-1">3-5</div><div class="text-slate-400 text-xs font-semibold uppercase tracking-widest">Años · Proyección Holding</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILLARS -->
+  <section class="py-28 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center max-w-3xl mx-auto mb-20 reveal">
+        <div class="text-xs font-bold text-[#2ECC71] uppercase tracking-[0.3em] mb-4">Arquitectura de Crecimiento</div>
+        <h2 class="text-4xl md:text-5xl font-black text-[#0A192F] mb-6 leading-tight">Los Tres Pilares del Grupo</h2>
+        <p class="text-lg text-slate-500 leading-relaxed">Estructuramos tu éxito a través de una base sólida que combina marketing, optimización operativa y acceso a una red empresarial privilegiada.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-slate-100 card-lift reveal">
+          <div class="h-52 relative img-zoom">
+            <img src="https://images.unsplash.com/photo-1553484771-371a605b060b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800" alt="" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"/>
+            <div class="absolute inset-0 bg-[#0A192F]/50 group-hover:bg-[#0A192F]/15 transition-all duration-500"></div>
+            <div class="absolute top-4 left-4"><span class="bg-[#2ECC71] text-[#0A192F] text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full">Pilar 01</span></div>
+          </div>
+          <div class="p-8">
+            <div class="w-12 h-12 bg-slate-50 rounded-2xl flex items-center justify-center mb-5 text-[#0A192F] group-hover:bg-[#2ECC71] group-hover:text-white transition-colors duration-300 border border-slate-100">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            </div>
+            <h3 class="text-xl font-black text-[#0A192F] mb-3">Marketing Estratégico</h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-6">Más allá de anuncios: captación, posicionamiento y crecimiento de marca con mentalidad de escala.</p>
+            <a href="#" onclick="go('marketing');return false;" class="inline-flex items-center gap-2 text-sm font-bold text-[#0A192F] hover:text-[#2ECC71] transition-colors group/btn">
+              Explorar Pilar <svg class="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-slate-100 card-lift reveal" style="transition-delay:0.1s">
+          <div class="h-52 relative img-zoom">
+            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800" alt="" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"/>
+            <div class="absolute inset-0 bg-[#0A192F]/50 group-hover:bg-[#0A192F]/15 transition-all duration-500"></div>
+            <div class="absolute top-4 left-4"><span class="bg-[#2ECC71] text-[#0A192F] text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full">Pilar 02</span></div>
+          </div>
+          <div class="p-8">
+            <div class="w-12 h-12 bg-slate-50 rounded-2xl flex items-center justify-center mb-5 text-[#0A192F] group-hover:bg-[#2ECC71] group-hover:text-white transition-colors duration-300 border border-slate-100">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 class="text-xl font-black text-[#0A192F] mb-3">Soluciones Empresariales</h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-6">Profesionalización de estructuras, procesos y visión operativa para convertirte en fundador, no autoempleado.</p>
+            <a href="#" onclick="go('solutions');return false;" class="inline-flex items-center gap-2 text-sm font-bold text-[#0A192F] hover:text-[#2ECC71] transition-colors group/btn">
+              Explorar Pilar <svg class="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-slate-100 card-lift reveal" style="transition-delay:0.2s">
+          <div class="h-52 relative img-zoom">
+            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800" alt="" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"/>
+            <div class="absolute inset-0 bg-[#0A192F]/50 group-hover:bg-[#0A192F]/15 transition-all duration-500"></div>
+            <div class="absolute top-4 left-4"><span class="bg-[#2ECC71] text-[#0A192F] text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full">Pilar 03</span></div>
+          </div>
+          <div class="p-8">
+            <div class="w-12 h-12 bg-slate-50 rounded-2xl flex items-center justify-center mb-5 text-[#0A192F] group-hover:bg-[#2ECC71] group-hover:text-white transition-colors duration-300 border border-slate-100">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3 class="text-xl font-black text-[#0A192F] mb-3">Ecosistema G&amp;B</h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-6">Acceso exclusivo a nuestra red de empresas, inversores y oportunidades de negocio interconectadas.</p>
+            <a href="#" onclick="go('ecosystem');return false;" class="inline-flex items-center gap-2 text-sm font-bold text-[#0A192F] hover:text-[#2ECC71] transition-colors group/btn">
+              Explorar Pilar <svg class="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOLDING VISION -->
+  <section class="py-28 bg-[#0A192F] text-white relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-[#2ECC71]/6 blur-3xl rounded-full translate-x-1/2 -translate-y-1/4 pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+        <div class="reveal">
+          <div class="text-xs font-bold text-[#2ECC71] uppercase tracking-[0.3em] mb-4">Visión de Holding</div>
+          <h2 class="text-4xl md:text-5xl font-black mb-8 leading-tight">Un ecosistema,<br>múltiples industrias.</h2>
+          <p class="text-lg text-slate-300 mb-10 leading-relaxed">Inspirados en modelos de grupos empresariales sólidos como Intercorp, Green And Blue integra diversas unidades de negocio para crear valor compartido y resiliencia estructural.</p>
+          <div class="grid grid-cols-2 gap-4 mb-10">
+            <div class="flex items-center gap-3 bg-white/5 rounded-2xl px-4 py-3 border border-white/8">
+              <div class="w-9 h-9 rounded-xl bg-[#2ECC71]/15 flex items-center justify-center text-[#2ECC71] flex-shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              </div>
+              <span class="font-semibold text-sm">Sinergia Operativa</span>
+            </div>
+            <div class="flex items-center gap-3 bg-white/5 rounded-2xl px-4 py-3 border border-white/8">
+              <div class="w-9 h-9 rounded-xl bg-[#2ECC71]/15 flex items-center justify-center text-[#2ECC71] flex-shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </div>
+              <span class="font-semibold text-sm">Crecimiento Modular</span>
+            </div>
+            <div class="flex items-center gap-3 bg-white/5 rounded-2xl px-4 py-3 border border-white/8">
+              <div class="w-9 h-9 rounded-xl bg-[#2ECC71]/15 flex items-center justify-center text-[#2ECC71] flex-shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <span class="font-semibold text-sm">Respaldo de Grupo</span>
+            </div>
+            <div class="flex items-center gap-3 bg-white/5 rounded-2xl px-4 py-3 border border-white/8">
+              <div class="w-9 h-9 rounded-xl bg-[#2ECC71]/15 flex items-center justify-center text-[#2ECC71] flex-shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>
+              </div>
+              <span class="font-semibold text-sm">Escalabilidad</span>
+            </div>
+          </div>
+          <a href="#" onclick="go('ecosystem');return false;" class="inline-flex items-center gap-3 bg-white text-[#0A192F] px-8 py-4 rounded-xl font-bold hover:bg-[#2ECC71] transition-colors">
+            Ver Portafolio de Negocios
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+        <div class="grid grid-cols-2 gap-4 reveal">
+          <div class="space-y-4">
+            <div class="aspect-square bg-white/5 rounded-3xl overflow-hidden img-zoom">
+              <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=600" alt="" class="w-full h-full object-cover opacity-60 hover:opacity-90 transition-opacity"/>
+            </div>
+            <div class="aspect-[3/4] bg-white/5 rounded-3xl overflow-hidden img-zoom">
+              <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=600" alt="" class="w-full h-full object-cover opacity-60 hover:opacity-90 transition-opacity"/>
+            </div>
+          </div>
+          <div class="space-y-4 pt-12">
+            <div class="aspect-[3/4] bg-[#2ECC71]/10 rounded-3xl border border-[#2ECC71]/20 flex items-center justify-center">
+              <div class="text-center p-6">
+                <div class="text-[#2ECC71] font-black text-lg uppercase tracking-tight leading-tight">Pisco<br>Macerados<br>Premium</div>
+                <div class="mt-3 w-8 h-0.5 bg-[#2ECC71] mx-auto"></div>
+              </div>
+            </div>
+            <div class="aspect-square bg-white/5 rounded-3xl overflow-hidden img-zoom">
+              <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=600" alt="" class="w-full h-full object-cover opacity-60 hover:opacity-90 transition-opacity"/>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="py-24 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16 reveal">
+        <div class="text-xs font-bold text-[#2ECC71] uppercase tracking-[0.3em] mb-4">Lo que dicen</div>
+        <h2 class="text-4xl font-black text-[#0A192F]">Empresarios que ya evolucionaron</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm card-lift reveal">
+          <div class="flex gap-0.5 mb-4">
+            <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-slate-600 text-sm leading-relaxed mb-6 italic">"Green And Blue transformó cómo veo mi negocio. Pasé de ser autoempleado a construir una empresa real con procesos sólidos y visión a largo plazo."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-[#2ECC71] rounded-full flex items-center justify-center text-[#0A192F] font-black text-sm">CR</div>
+            <div><div class="font-bold text-[#0A192F] text-sm">Carlos R.</div><div class="text-slate-400 text-xs">Food Fusion · Lima</div></div>
+          </div>
+        </div>
+        <div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm card-lift reveal" style="transition-delay:0.1s">
+          <div class="flex gap-0.5 mb-4">
+            <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-slate-600 text-sm leading-relaxed mb-6 italic">"La sinergia del ecosistema es real. Gracias a G&B conecté con socios que aceleraron mi crecimiento en menos de 6 meses. Resultados concretos."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-[#0A192F] rounded-full flex items-center justify-center text-[#2ECC71] font-black text-sm">ML</div>
+            <div><div class="font-bold text-[#0A192F] text-sm">María L.</div><div class="text-slate-400 text-xs">G&B Estética · Lima</div></div>
+          </div>
+        </div>
+        <div class="bg-[#0A192F] rounded-3xl p-8 border border-slate-800 card-lift reveal" style="transition-delay:0.2s">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-[#2ECC71] mb-4" viewBox="0 0 24 24" fill="currentColor"><path d="M11.192 15.757c0-.88-.23-1.618-.69-2.217-.326-.412-.768-.683-1.327-.812-.55-.128-1.07-.137-1.54-.028-.16-.95.1-1.95.78-3 .53-.81 1.24-1.48 2.13-2.01.89-.53 1.81-.85 2.76-.96.16 0 .43.04.82.12l.6-1.5c-.73-.31-1.55-.46-2.46-.46-1.57 0-3.04.51-4.43 1.54-1.39 1.03-2.38 2.34-2.97 3.94-.59 1.6-.6 3.15-.01 4.66.4 1.05 1.05 1.9 1.94 2.54.89.64 1.9.96 3.01.96 1.01 0 1.87-.28 2.59-.84.72-.56 1.08-1.3 1.08-2.22zm8.77 0c0-.88-.23-1.618-.69-2.217-.326-.42-.77-.692-1.327-.817-.56-.124-1.074-.13-1.54-.022-.16-.94.09-1.94.78-3 .53-.81 1.24-1.48 2.13-2.01.89-.53 1.81-.85 2.76-.96.16 0 .43.04.82.12l.6-1.5c-.73-.31-1.55-.46-2.46-.46-1.57 0-3.04.51-4.43 1.54-1.39 1.03-2.38 2.34-2.97 3.94-.59 1.6-.6 3.15-.01 4.66.4 1.05 1.05 1.9 1.94 2.54.89.64 1.9.96 3.01.96 1.01 0 1.87-.28 2.59-.84.72-.56 1.08-1.3 1.08-2.22z"/></svg>
+          <p class="text-slate-300 text-sm leading-relaxed mb-6 italic">"Green And Blue no busca clientes. Busca socios de largo plazo. Esa diferencia lo cambia todo. Hoy soy parte de un holding, no solo de una agencia."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-[#2ECC71] rounded-full flex items-center justify-center text-[#0A192F] font-black text-sm">JP</div>
+            <div><div class="font-bold text-white text-sm">Jorge P.</div><div class="text-[#2ECC71] text-xs">G&B Music · Lima</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA HOME -->
+  <section class="py-24 bg-white">
+    <div class="max-w-5xl mx-auto px-6 reveal">
+      <div class="bg-slate-50 rounded-[3rem] p-12 md:p-20 border border-slate-100 relative overflow-hidden text-center">
+        <div class="absolute -top-20 -right-20 w-64 h-64 bg-[#2ECC71]/6 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-20 -left-20 w-64 h-64 bg-[#0A192F]/4 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#2ECC71]/10 border border-[#2ECC71]/20 text-[#2ECC71] text-xs font-bold uppercase tracking-widest mb-6">
+            <span class="w-2 h-2 bg-[#2ECC71] rounded-full animate-pulse"></span> Cupos limitados Q2 2026
+          </div>
+          <h2 class="text-3xl md:text-5xl font-black text-[#0A192F] mb-6 leading-tight">¿Listo para dejar de ser autoempleado y empezar a ser fundador?</h2>
+          <p class="text-xl text-slate-500 mb-12 max-w-2xl mx-auto leading-relaxed">Buscamos empresarios comprometidos con la evolución estructural. Agenda una sesión estratégica y descubre el potencial de Green And Blue.</p>
+          <a href="#" onclick="go('contact');return false;" class="inline-flex items-center gap-3 bg-[#0A192F] text-white px-10 py-5 rounded-2xl font-bold text-lg hover:bg-[#162a4a] transition-all shadow-xl shadow-[#0A192F]/15 hover:-translate-y-1">
+            Agendar Consulta Estratégica
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-slot"></div>
+</div><!-- /home -->
+
+<!-- ══════════════════ MARKETING ══════════════════ -->
+<div id="page-marketing" class="page">
+  <div class="pt-24">
+    <section class="py-20 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div class="reveal">
+            <div class="text-xs font-bold text-[#2ECC71] uppercase tracking-[0.3em] mb-4">Pilar 01 · Crecimiento</div>
+            <h1 class="text-4xl md:text-6xl font-black text-[#0A192F] mb-6 leading-tight">Marketing con<br>Mentalidad de <span class="text-[#2ECC71]">Escala</span>.</h1>
+            <p class="text-xl text-slate-500 mb-8 leading-relaxed">No hacemos marketing para "vender hoy". Creamos infraestructuras de captación y posicionamiento que permiten que tu empresa crezca de forma sostenible y predecible.</p>
+            <div class="flex flex-wrap gap-4">
+              <a href="#" onclick="go('contact');return false;" class="bg-[#0A192F] text-white px-8 py-4 rounded-xl font-bold hover:bg-[#162a4a] transition-all hover:-translate-y-1 shadow-lg">Comenzar Plan Estratégico</a>
+              <a href="#" onclick="go('solutions');return false;" class="border border-slate-200 text-slate-700 px-8 py-4 rounded-xl font-bold hover:border-[#2ECC71] hover:text-[#2ECC71] transition-all">Ver Soluciones</a>
+            </div>
+          </div>
+          <div class="relative reveal">
+            <div class="aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl img-zoom">
+              <img src="https://images.unsplash.com/photo-1553484771-371a605b060b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=900" alt="" class="w-full h-full object-cover"/>
+            </div>
+            <div class="absolute -bottom-6 -left-6 bg-white p-5 rounded-2xl shadow-xl max-w-[220px] border border-slate-100 hidden md:block">
+              <div class="flex items-center gap-2 mb-2">
+                <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-[#2ECC71]">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/></svg>
+                </div>
+                <span class="font-black text-[#0A192F] text-sm">+145% Growth</span>
+              </div>
+              <p class="text-xs text-slate-400 leading-tight">Promedio de escalabilidad en proyectos integrados al ecosistema.</p>
+            </div>
+            <div class="absolute -top-4 -right-4 bg-[#2ECC71] px-4 py-2 rounded-xl shadow-lg hidden md:block">
+              <div class="text-[#0A192F] font-black text-sm">ROI Medible</div>
+              <div class="text-[#0A192F]/70 text-xs">Desde el día 1</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16 reveal">
+          <h2 class="text-3xl md:text-4xl font-black text-[#0A192F] mb-4">Nuestras Unidades de Captación</h2>
+          <p class="text-lg text-slate-500 max-w-2xl mx-auto leading-relaxed">Implementamos metodologías probadas en nuestras propias unidades de negocio antes de aplicarlas a nuestros socios.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="p-8 rounded-3xl bg-slate-50 border border-slate-100 hover:border-[#2ECC71]/40 hover:shadow-lg transition-all group reveal">
+            <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-[#0A192F] mb-5 group-hover:bg-[#0A192F] group-hover:text-white transition-all shadow-sm border border-slate-100">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            </div>
+            <h3 class="text-lg font-black text-[#0A192F] mb-3">Captación Digital</h3>
+            <p class="text-slate-500 text-sm leading-relaxed">Sistemas automatizados de generación de leads y ventas de alto rendimiento.</p>
+          </div>
+          <div class="p-8 rounded-3xl bg-slate-50 border border-slate-100 hover:border-[#2ECC71]/40 hover:shadow-lg transition-all group reveal" style="transition-delay:0.1s">
+            <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-[#0A192F] mb-5 group-hover:bg-[#0A192F] group-hover:text-white transition-all shadow-sm border border-slate-100">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3 class="text-lg font-black text-[#0A192F] mb-3">Branding de Autoridad</h3>
+            <p class="text-slate-500 text-sm leading-relaxed">Posicionamos tu marca como el referente indiscutible de tu sector.</p>
+          </div>
+          <div class="p-8 rounded-3xl bg-slate-50 border border-slate-100 hover:border-[#2ECC71]/40 hover:shadow-lg transition-all group reveal" style="transition-delay:0.2s">
+            <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-[#0A192F] mb-5 group-hover:bg-[#0A192F] group-hover:text-white transition-all shadow-sm border border-slate-100">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <h3 class="text-lg font-black text-[#0A192F] mb-3">Performance Data</h3>
+            <p class="text-slate-500 text-sm leading-relaxed">Optimización basada en datos reales, no en suposiciones.</p>
+          </div>
+          <div class="p-8 rounded-3xl bg-slate-50 border border-slate-100 hover:border-[#2ECC71]/40 hover:shadow-lg transition-all group reveal" style="transition-delay:0.3s">
+            <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-[#0A192F] mb-5 group-hover:bg-[#0A192F] group-hover:text-white transition-all shadow-sm border border-slate-100">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3 class="text-lg font-black text-[#0A192F] mb-3">Scale Content</h3>
+            <p class="text-slate-500 text-sm leading-relaxed">Estrategias de contenido diseñadas para retención, alcance y conversión.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-24 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <div class="reveal">
+            <div class="text-xs font-bold text-[#2ECC71] uppercase tracking-[0.3em] mb-4">Resultados Reales</div>
+            <h2 class="text-3xl md:text-4xl font-black text-[#0A192F] mb-6">Métricas que importan para tu negocio</h2>
+            <p class="text-slate-500 leading-relaxed mb-8">Cada estrategia se mide por su impacto en tu rentabilidad. No en likes, en resultados concretos.</p>
+            <div class="space-y-5">
+              <div><div class="flex justify-between mb-2"><span class="text-sm font-semibold text-[#0A192F]">Tasa de Conversión</span><span class="text-sm font-black text-[#2ECC71]">+78%</span></div><div class="h-2 bg-slate-200 rounded-full overflow-hidden"><div class="h-full bg-[#2ECC71] rounded-full" style="width:78%"></div></div></div>
+              <div><div class="flex justify-between mb-2"><span class="text-sm font-semibold text-[#0A192F]">Reducción de CAC</span><span class="text-sm font-black text-[#2ECC71]">-42%</span></div><div class="h-2 bg-slate-200 rounded-full overflow-hidden"><div class="h-full bg-[#0A192F] rounded-full" style="width:42%"></div></div></div>
+              <div><div class="flex justify-between mb-2"><span class="text-sm font-semibold text-[#0A192F]">Crecimiento de Audiencia</span><span class="text-sm font-black text-[#2ECC71]">+145%</span></div><div class="h-2 bg-slate-200 rounded-full overflow-hidden"><div class="h-full bg-[#2ECC71] rounded-full" style="width:90%"></div></div></div>
+              <div><div class="flex justify-between mb-2"><span class="text-sm font-semibold text-[#0A192F]">Retención de Clientes</span><span class="text-sm font-black text-[#2ECC71]">+91%</span></div><div class="h-2 bg-slate-200 rounded-full overflow-hidden"><div class="h-full bg-[#0A192F] rounded-full" style="width:91%"></div></div></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4 reveal">
+            <div class="bg-white rounded-2xl p-6 border border-slate-100 text-center shadow-sm"><div class="text-4xl font-black text-[#0A192F] mb-1">3×</div><div class="text-xs text-slate-400 font-semibold uppercase tracking-wider">ROAS promedio</div></div>
+            <div class="bg-[#0A192F] rounded-2xl p-6 text-center shadow-sm"><div class="text-4xl font-black text-[#2ECC71] mb-1">90</div><div class="text-xs text-slate-400 font-semibold uppercase tracking-wider">Días para ver ROI</div></div>
+            <div class="bg-[#2ECC71] rounded-2xl p-6 text-center shadow-sm col-span-2"><div class="text-4xl font-black text-[#0A192F] mb-1">+145%</div><div class="text-xs text-[#0A192F]/70 font-semibold uppercase tracking-wider">Crecimiento promedio · Año 1</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-28 bg-[#0A192F] text-white">
+      <div class="max-w-4xl mx-auto px-6 text-center reveal">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 text-[#2ECC71] mx-auto mb-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+        <h2 class="text-3xl md:text-5xl font-black mb-8 leading-tight">No buscamos "Clientes",<br>buscamos "Socios del Ecosistema".</h2>
+        <p class="text-xl text-slate-300 leading-relaxed mb-14 max-w-2xl mx-auto">Nuestro marketing es diferente porque no solo gestionamos tus redes. Integramos tu marca en el ecosistema Green And Blue, abriendo puertas a colaboraciones cruzadas.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12">
+          <div class="p-6 border border-white/10 rounded-2xl hover:border-[#2ECC71]/50 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-[#2ECC71] mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <span class="font-bold block">Estructura Validada</span><span class="text-slate-400 text-sm">En nuestras propias marcas</span>
+          </div>
+          <div class="p-6 border border-white/10 rounded-2xl hover:border-[#2ECC71]/50 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-[#2ECC71] mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <span class="font-bold block">Mentalidad Holding</span><span class="text-slate-400 text-sm">Visión de largo plazo</span>
+          </div>
+          <div class="p-6 border border-white/10 rounded-2xl hover:border-[#2ECC71]/50 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-[#2ECC71] mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <span class="font-bold block">Sinergia Real</span><span class="text-slate-400 text-sm">Red conectada</span>
+          </div>
+        </div>
+        <a href="#" onclick="go('contact');return false;" class="inline-flex items-center gap-3 bg-[#2ECC71] text-[#0A192F] px-10 py-4 rounded-xl font-bold hover:bg-[#27AE60] transition-colors">
+          Unirme al Ecosistema
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </section>
+  </div>
+  <div class="footer-slot"></div>
+</div><!-- /marketing -->
+
+<!-- ══════════════════ SOLUTIONS ══════════════════ -->
+<div id="page-solutions" class="page">
+  <div class="pt-24">
+    <section class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div class="reveal">
+            <div class="text-xs font-bold text-[#2ECC71] uppercase tracking-[0.3em] mb-4">Pilar 02 · Estructura</div>
+            <h1 class="text-4xl md:text-6xl font-black text-[#0A192F] mb-6 leading-tight">Deja de ser un Autoempleado. Sé un <span class="text-[#2ECC71]">Fundador</span>.</h1>
+            <p class="text-xl text-slate-500 mb-8 leading-relaxed">Ayudamos a pequeños empresarios que ya validaron su modelo a profesionalizar su estructura, optimizar procesos y construir una organización que no dependa de ellos las 24 horas.</p>
+            <a href="#" onclick="go('contact');return false;" class="inline-flex items-center gap-2 bg-[#0A192F] text-white px-8 py-4 rounded-xl font-bold hover:bg-[#162a4a] transition-all hover:-translate-y-1 shadow-lg">
+              Optimizar mi Empresa
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </a>
+          </div>
+          <div class="reveal">
+            <div class="aspect-square rounded-[3rem] overflow-hidden shadow-2xl relative img-zoom">
+              <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=900" alt="" class="w-full h-full object-cover"/>
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0A192F]/40 to-transparent"></div>
+              <div class="absolute bottom-8 left-8 right-8 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 bg-[#2ECC71] rounded-xl flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#0A192F]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/></svg>
+                  </div>
+                  <div><div class="text-white font-black text-sm">+40% Eficiencia</div><div class="text-white/60 text-xs">Promedio operativo · Primer trimestre</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-28 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-col md:flex-row justify-between items-end gap-8 mb-16">
+          <div class="max-w-xl reveal">
+            <h2 class="text-3xl md:text-4xl font-black text-[#0A192F] mb-4">Soluciones para la Madurez Empresarial</h2>
+            <p class="text-lg text-slate-500 leading-relaxed">Construimos la columna vertebral de tu negocio para que puedas enfocarte en la visión y la expansión.</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-100 flex items-center gap-4 shadow-sm reveal flex-shrink-0">
+            <div class="w-12 h-12 bg-green-50 rounded-full flex items-center justify-center text-[#2ECC71]">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/></svg>
+            </div>
+            <div><div class="text-xs text-slate-400 uppercase font-bold tracking-tighter">Eficiencia Operativa</div><div class="text-xl font-black text-[#0A192F]">Aumento del 40%</div></div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white p-9 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-2 transition-all group reveal">
+            <div class="w-12 h-12 bg-[#0A192F]/5 rounded-xl flex items-center justify-center text-[#0A192F] mb-5 group-hover:bg-[#2ECC71] group-hover:text-white transition-colors"><svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M22 12h-2M4 12H2M19.07 19.07l-1.41-1.41M4.93 19.07l1.41-1.41M12 22v-2M12 4V2"/></svg></div>
+            <h3 class="text-lg font-black text-[#0A192F] mb-3">Optimización de Procesos</h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-5">Mapas de procesos, manuales operativos y flujos de trabajo eficientes que eliminan cuellos de botella.</p>
+            <div class="h-0.5 w-0 group-hover:w-full bg-[#2ECC71] transition-all duration-700"></div>
+          </div>
+          <div class="bg-white p-9 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-2 transition-all group reveal" style="transition-delay:0.1s">
+            <div class="w-12 h-12 bg-[#0A192F]/5 rounded-xl flex items-center justify-center text-[#0A192F] mb-5 group-hover:bg-[#2ECC71] group-hover:text-white transition-colors"><svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <h3 class="text-lg font-black text-[#0A192F] mb-3">Estructura Organizacional</h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-5">Diseño de organigramas, perfiles de puesto y sistemas de incentivos para equipos de alto rendimiento.</p>
+            <div class="h-0.5 w-0 group-hover:w-full bg-[#2ECC71] transition-all duration-700"></div>
+          </div>
+          <div class="bg-white p-9 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-2 transition-all group reveal" style="transition-delay:0.2s">
+            <div class="w-12 h-12 bg-[#0A192F]/5 rounded-xl flex items-center justify-center text-[#0A192F] mb-5 group-hover:bg-[#2ECC71] group-hover:text-white transition-colors"><svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></div>
+            <h3 class="text-lg font-black text-[#0A192F] mb-3">Visión Estratégica</h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-5">Planificación a largo plazo, OKRs y KPIs de control gerencial que alinean al equipo con el norte del negocio.</p>
+            <div class="h-0.5 w-0 group-hover:w-full bg-[#2ECC71] transition-all duration-700"></div>
+          </div>
+          <div class="bg-white p-9 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-2 transition-all group reveal">
+            <div class="w-12 h-12 bg-[#0A192F]/5 rounded-xl flex items-center justify-center text-[#0A192F] mb-5 group-hover:bg-[#2ECC71] group-hover:text-white transition-colors"><svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="2" x2="9" y2="4"/><line x1="15" y1="2" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="22"/><line x1="15" y1="20" x2="15" y2="22"/><line x1="20" y1="9" x2="22" y2="9"/><line x1="20" y1="14" x2="22" y2="14"/><line x1="2" y1="9" x2="4" y2="9"/><line x1="2" y1="14" x2="4" y2="14"/></svg></div>
+            <h3 class="text-lg font-black text-[#0A192F] mb-3">Automatización &amp; IA</h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-5">Implementación de herramientas tecnológicas para reducir carga operativa y liberar tiempo estratégico.</p>
+            <div class="h-0.5 w-0 group-hover:w-full bg-[#2ECC71] transition-all duration-700"></div>
+          </div>
+          <div class="bg-white p-9 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-2 transition-all group reveal" style="transition-delay:0.1s">
+            <div class="w-12 h-12 bg-[#0A192F]/5 rounded-xl flex items-center justify-center text-[#0A192F] mb-5 group-hover:bg-[#2ECC71] group-hover:text-white transition-colors"><svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+            <h3 class="text-lg font-black text-[#0A192F] mb-3">Control Financiero</h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-5">Estructuración de costos, flujos de caja y análisis de rentabilidad por unidad de negocio.</p>
+            <div class="h-0.5 w-0 group-hover:w-full bg-[#2ECC71] transition-all duration-700"></div>
+          </div>
+          <div class="bg-white p-9 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-2 transition-all group reveal" style="transition-delay:0.2s">
+            <div class="w-12 h-12 bg-[#0A192F]/5 rounded-xl flex items-center justify-center text-[#0A192F] mb-5 group-hover:bg-[#2ECC71] group-hover:text-white transition-colors"><svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+            <h3 class="text-lg font-black text-[#0A192F] mb-3">Seguridad Estructural</h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-5">Protección de activos, gestión de riesgos corporativos y blindaje ante contingencias operativas.</p>
+            <div class="h-0.5 w-0 group-hover:w-full bg-[#2ECC71] transition-all duration-700"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="bg-[#0A192F] rounded-[3rem] p-8 md:p-16 text-white overflow-hidden relative">
+          <div class="absolute top-0 right-0 p-16 opacity-[0.05] pointer-events-none">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-72 h-72 animate-spin-slow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="0.4"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="reveal">
+              <h2 class="text-3xl md:text-5xl font-black mb-10 leading-tight">Nuestra Metodología de Intervención</h2>
+              <div class="space-y-10">
+                <div class="tl-item flex gap-6 pb-10">
+                  <div class="w-8 h-8 rounded-full bg-[#2ECC71] flex-shrink-0 z-10 flex items-center justify-center text-[#0A192F] font-black text-xs mt-1">01</div>
+                  <div><h3 class="text-xl font-black mb-2">Diagnóstico de Estructura</h3><p class="text-slate-400 leading-relaxed">Analizamos los cuellos de botella, dependencias operativas y oportunidades de mejora con visión de holding.</p></div>
+                </div>
+                <div class="tl-item flex gap-6 pb-10">
+                  <div class="w-8 h-8 rounded-full bg-[#2ECC71] flex-shrink-0 z-10 flex items-center justify-center text-[#0A192F] font-black text-xs mt-1">02</div>
+                  <div><h3 class="text-xl font-black mb-2">Diseño de Ingeniería</h3><p class="text-slate-400 leading-relaxed">Creamos los nuevos procesos, la arquitectura de equipo y el sistema de métricas para el siguiente nivel.</p></div>
+                </div>
+                <div class="flex gap-6">
+                  <div class="w-8 h-8 rounded-full bg-[#2ECC71] flex-shrink-0 z-10 flex items-center justify-center text-[#0A192F] font-black text-xs mt-1">03</div>
+                  <div><h3 class="text-xl font-black mb-2">Implementación &amp; Ajuste</h3><p class="text-slate-400 leading-relaxed">Acompañamos en la transición hacia la nueva operatividad con soporte continuo y optimización iterativa.</p></div>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white/5 p-8 rounded-3xl backdrop-blur-sm border border-white/10 reveal">
+              <div class="flex items-center gap-2 mb-2"><div class="w-2 h-2 bg-[#2ECC71] rounded-full animate-pulse"></div><span class="text-[#2ECC71] text-xs font-bold uppercase tracking-widest">Admisión Selectiva</span></div>
+              <h3 class="text-2xl font-black mb-4 text-[#2ECC71]">¿Tu negocio está listo?</h3>
+              <p class="text-slate-300 text-sm mb-6 leading-relaxed">No todas las empresas son aptas para nuestro programa. Buscamos modelos ya validados que necesiten el siguiente nivel de estructura.</p>
+              <ul class="space-y-3 mb-8 text-sm">
+                <li class="flex items-center gap-3 text-slate-300"><div class="w-5 h-5 bg-[#2ECC71]/20 rounded-full flex items-center justify-center flex-shrink-0"><svg class="text-[#2ECC71] w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></div>Ventas recurrentes demostrables</li>
+                <li class="flex items-center gap-3 text-slate-300"><div class="w-5 h-5 bg-[#2ECC71]/20 rounded-full flex items-center justify-center flex-shrink-0"><svg class="text-[#2ECC71] w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></div>Equipo de al menos 3 personas</li>
+                <li class="flex items-center gap-3 text-slate-300"><div class="w-5 h-5 bg-[#2ECC71]/20 rounded-full flex items-center justify-center flex-shrink-0"><svg class="text-[#2ECC71] w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></div>Deseo real de expansión y escala</li>
+              </ul>
+              <a href="#" onclick="go('contact');return false;" class="block text-center bg-[#2ECC71] text-[#0A192F] py-4 rounded-xl font-bold hover:bg-[#27AE60] transition-colors">Solicitar Auditoría Gratuita →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="footer-slot"></div>
+</div><!-- /solutions -->
+
+<!-- ══════════════════ ECOSYSTEM ══════════════════ -->
+<div id="page-ecosystem" class="page">
+  <div class="pt-24">
+    <section class="py-24 bg-[#0A192F] text-white relative overflow-hidden">
+      <div class="absolute inset-0 opacity-[0.04]" style="background-image:linear-gradient(rgba(255,255,255,1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,1) 1px,transparent 1px);background-size:40px 40px"></div>
+      <div class="max-w-7xl mx-auto px-6 text-center relative z-10 reveal">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#2ECC71]/10 border border-[#2ECC71]/30 text-[#2ECC71] text-xs font-bold uppercase tracking-widest mb-8">Visión Holding 2030</div>
+        <h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight">El Ecosistema <span class="text-[#2ECC71]">Interconectado</span></h1>
+        <p class="text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed">Green And Blue no es una isla. Es una red donde cada unidad de negocio fortalece a las demás, compartiendo recursos, datos y oportunidades estratégicas.</p>
+      </div>
+    </section>
+
+    <section class="py-24 bg-white overflow-hidden">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
+          <div class="space-y-6 reveal">
+            <div class="p-8 rounded-[2rem] bg-slate-50 border border-slate-100 hover:border-[#2ECC71]/30 hover:shadow-lg transition-all">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-[#2ECC71] mb-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              <h3 class="text-xl font-black text-[#0A192F] mb-2">Sinergia Cruzada</h3>
+              <p class="text-slate-500 text-sm leading-relaxed">Nuestros socios de marketing pueden ser proveedores del área de retail o clientes del área de soluciones.</p>
+            </div>
+            <div class="p-8 rounded-[2rem] bg-slate-50 border border-slate-100 hover:border-[#2ECC71]/30 hover:shadow-lg transition-all">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-[#2ECC71] mb-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <h3 class="text-xl font-black text-[#0A192F] mb-2">Presencia Multimercado</h3>
+              <p class="text-slate-500 text-sm leading-relaxed">Desde gastronomía hasta música, diversificamos para mitigar riesgos y maximizar el impacto del grupo.</p>
+            </div>
+          </div>
+          <div class="relative flex justify-center py-12 reveal">
+            <div class="relative w-72 h-72">
+              <div class="absolute inset-0 rounded-full border-2 border-dashed border-slate-200 animate-spin-slow"></div>
+              <div class="absolute inset-8 rounded-full border border-slate-100 animate-spin-slow" style="animation-direction:reverse;animation-duration:15s"></div>
+              <div class="absolute inset-16 bg-[#0A192F] rounded-full flex items-center justify-center shadow-2xl shadow-[#0A192F]/30">
+                <div class="text-center"><div class="text-white font-black text-xl leading-none">G&B</div><div class="text-[#2ECC71] text-xs font-bold mt-1">HUB</div></div>
+              </div>
+              <div class="absolute top-1 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white p-3 rounded-full shadow-lg border border-slate-100"><svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#0A192F]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/></svg></div>
+              <div class="absolute bottom-1 left-1/2 -translate-x-1/2 translate-y-1/2 bg-[#2ECC71] p-3 rounded-full shadow-lg"><svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#0A192F]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+              <div class="absolute top-1/2 left-1 -translate-x-1/2 -translate-y-1/2 bg-white p-3 rounded-full shadow-lg border border-slate-100"><svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#0A192F]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg></div>
+              <div class="absolute top-1/2 right-1 translate-x-1/2 -translate-y-1/2 bg-[#0A192F] p-3 rounded-full shadow-lg"><svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#2ECC71]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            </div>
+          </div>
+          <div class="space-y-6 reveal">
+            <div class="p-8 rounded-[2rem] bg-slate-50 border border-slate-100 hover:border-[#2ECC71]/30 hover:shadow-lg transition-all">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-[#2ECC71] mb-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
+              <h3 class="text-xl font-black text-[#0A192F] mb-2">Innovación Compartida</h3>
+              <p class="text-slate-500 text-sm leading-relaxed">Las mejores prácticas de una unidad se transfieren instantáneamente a todo el ecosistema del grupo.</p>
+            </div>
+            <div class="p-8 rounded-[2rem] bg-slate-50 border border-slate-100 hover:border-[#2ECC71]/30 hover:shadow-lg transition-all">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-[#2ECC71] mb-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              <h3 class="text-xl font-black text-[#0A192F] mb-2">Confianza Estructural</h3>
+              <p class="text-slate-500 text-sm leading-relaxed">Formar parte de G&amp;B es acceder a un sello de calidad y seriedad empresarial reconocido en el mercado.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-28 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16 reveal">
+          <div class="text-xs font-bold text-[#2ECC71] uppercase tracking-[0.3em] mb-4">Portafolio Activo</div>
+          <h2 class="text-3xl md:text-5xl font-black text-[#0A192F] mb-4">Unidades de Negocio</h2>
+          <p class="text-lg text-slate-500 max-w-2xl mx-auto leading-relaxed">Nuestras marcas propias son el campo de entrenamiento donde validamos las estrategias que luego ofrecemos a nuestros socios del ecosistema.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="group bg-white rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-slate-100 card-lift reveal">
+            <div class="h-60 relative img-zoom"><img src="https://images.unsplash.com/photo-1553484771-371a605b060b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=700" alt="" class="w-full h-full object-cover"/><div class="absolute inset-0 bg-gradient-to-t from-[#0A192F] via-[#0A192F]/20 to-transparent"></div><div class="absolute bottom-5 left-6 right-6"><span class="inline-block px-3 py-1 rounded-full bg-[#2ECC71] text-[#0A192F] text-[10px] font-black uppercase tracking-widest mb-2">Marketing &amp; Growth</span><h3 class="text-xl font-black text-white">G&amp;B Agencia</h3></div></div>
+            <div class="p-7"><p class="text-slate-500 text-sm leading-relaxed mb-5">El motor de crecimiento del holding y de nuestros socios estratégicos. Hub central de marketing.</p><div class="flex items-center justify-between"><span class="text-xs text-[#2ECC71] font-bold bg-[#2ECC71]/10 px-3 py-1 rounded-full">Activo</span><button class="text-xs font-bold text-slate-400 group-hover:text-[#2ECC71] transition-colors uppercase tracking-wider">Ver proyecto →</button></div></div>
+          </div>
+          <div class="group bg-white rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-slate-100 card-lift reveal" style="transition-delay:0.1s">
+            <div class="h-60 relative img-zoom"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=700" alt="" class="w-full h-full object-cover"/><div class="absolute inset-0 bg-gradient-to-t from-[#0A192F] via-[#0A192F]/20 to-transparent"></div><div class="absolute bottom-5 left-6 right-6"><span class="inline-block px-3 py-1 rounded-full bg-[#2ECC71] text-[#0A192F] text-[10px] font-black uppercase tracking-widest mb-2">Cadenas de Comida Rápida</span><h3 class="text-xl font-black text-white">Food Fusion</h3></div></div>
+            <div class="p-7"><p class="text-slate-500 text-sm leading-relaxed mb-5">Estandarización y escalabilidad en el sector gastronómico. Modelo preparado para franquicias.</p><div class="flex items-center justify-between"><span class="text-xs text-[#2ECC71] font-bold bg-[#2ECC71]/10 px-3 py-1 rounded-full">En Escala</span><button class="text-xs font-bold text-slate-400 group-hover:text-[#2ECC71] transition-colors uppercase tracking-wider">Ver proyecto →</button></div></div>
+          </div>
+          <div class="group bg-white rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-slate-100 card-lift reveal" style="transition-delay:0.2s">
+            <div class="h-60 relative img-zoom"><img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=700" alt="" class="w-full h-full object-cover"/><div class="absolute inset-0 bg-gradient-to-t from-[#0A192F] via-[#0A192F]/20 to-transparent"></div><div class="absolute bottom-5 left-6 right-6"><span class="inline-block px-3 py-1 rounded-full bg-[#2ECC71] text-[#0A192F] text-[10px] font-black uppercase tracking-widest mb-2">Bebidas Premium</span><h3 class="text-xl font-black text-white">Pisco Macerados</h3></div></div>
+            <div class="p-7"><p class="text-slate-500 text-sm leading-relaxed mb-5">Tradición y sofisticación en una marca de macerados premium con identidad peruana.</p><div class="flex items-center justify-between"><span class="text-xs text-amber-600 font-bold bg-amber-50 px-3 py-1 rounded-full">En Desarrollo</span><button class="text-xs font-bold text-slate-400 group-hover:text-[#2ECC71] transition-colors uppercase tracking-wider">Ver proyecto →</button></div></div>
+          </div>
+          <div class="group bg-white rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-slate-100 card-lift reveal">
+            <div class="h-60 relative img-zoom"><img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=700" alt="" class="w-full h-full object-cover"/><div class="absolute inset-0 bg-gradient-to-t from-[#0A192F] via-[#0A192F]/20 to-transparent"></div><div class="absolute bottom-5 left-6 right-6"><span class="inline-block px-3 py-1 rounded-full bg-[#2ECC71] text-[#0A192F] text-[10px] font-black uppercase tracking-widest mb-2">Entretenimiento &amp; Sello</span><h3 class="text-xl font-black text-white">G&amp;B Music</h3></div></div>
+            <div class="p-7"><p class="text-slate-500 text-sm leading-relaxed mb-5">Plataforma para talentos electrónicos y futura base de sello musical independiente.</p><div class="flex items-center justify-between"><span class="text-xs text-[#2ECC71] font-bold bg-[#2ECC71]/10 px-3 py-1 rounded-full">Activo</span><button class="text-xs font-bold text-slate-400 group-hover:text-[#2ECC71] transition-colors uppercase tracking-wider">Ver proyecto →</button></div></div>
+          </div>
+          <div class="group bg-white rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-slate-100 card-lift reveal" style="transition-delay:0.1s">
+            <div class="h-60 relative img-zoom"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=700" alt="" class="w-full h-full object-cover"/><div class="absolute inset-0 bg-gradient-to-t from-[#0A192F] via-[#0A192F]/20 to-transparent"></div><div class="absolute bottom-5 left-6 right-6"><span class="inline-block px-3 py-1 rounded-full bg-[#2ECC71] text-[#0A192F] text-[10px] font-black uppercase tracking-widest mb-2">Servicios Financieros</span><h3 class="text-xl font-black text-white">G&amp;B Empeños</h3></div></div>
+            <div class="p-7"><p class="text-slate-500 text-sm leading-relaxed mb-5">Soluciones de liquidez rápida bajo un modelo de confianza y transparencia estructural.</p><div class="flex items-center justify-between"><span class="text-xs text-amber-600 font-bold bg-amber-50 px-3 py-1 rounded-full">En Desarrollo</span><button class="text-xs font-bold text-slate-400 group-hover:text-[#2ECC71] transition-colors uppercase tracking-wider">Ver proyecto →</button></div></div>
+          </div>
+          <div class="group bg-white rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-slate-100 card-lift reveal" style="transition-delay:0.2s">
+            <div class="h-60 relative img-zoom"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=700" alt="" class="w-full h-full object-cover"/><div class="absolute inset-0 bg-gradient-to-t from-[#0A192F] via-[#0A192F]/20 to-transparent"></div><div class="absolute bottom-5 left-6 right-6"><span class="inline-block px-3 py-1 rounded-full bg-[#2ECC71] text-[#0A192F] text-[10px] font-black uppercase tracking-widest mb-2">Cuidado Femenino</span><h3 class="text-xl font-black text-white">G&amp;B Estética</h3></div></div>
+            <div class="p-7"><p class="text-slate-500 text-sm leading-relaxed mb-5">Profesionalización y marca premium en el sector de estética y cuidado de la piel.</p><div class="flex items-center justify-between"><span class="text-xs text-[#2ECC71] font-bold bg-[#2ECC71]/10 px-3 py-1 rounded-full">Activo</span><button class="text-xs font-bold text-slate-400 group-hover:text-[#2ECC71] transition-colors uppercase tracking-wider">Ver proyecto →</button></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="bg-[#2ECC71]/5 rounded-[3rem] p-10 md:p-16 border border-[#2ECC71]/15 reveal">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+            <div>
+              <div class="text-xs font-bold text-[#2ECC71] uppercase tracking-[0.3em] mb-4">Proyección Estratégica</div>
+              <h2 class="text-3xl md:text-4xl font-black text-[#0A192F] mb-10">Roadmap 3-5 Años</h2>
+              <div class="space-y-10">
+                <div class="tl-item flex gap-6 pb-10">
+                  <div class="w-9 h-9 rounded-full bg-[#2ECC71] flex-shrink-0 z-10 flex items-center justify-center text-[#0A192F] font-black text-xs">01</div>
+                  <div><h3 class="text-lg font-black text-[#0A192F] mb-2">Consolidación de Unidades</h3><p class="text-slate-500 text-sm leading-relaxed">Profesionalización total de las marcas actuales y estandarización operativa lista para franquicias.</p></div>
+                </div>
+                <div class="tl-item flex gap-6 pb-10">
+                  <div class="w-9 h-9 rounded-full bg-[#2ECC71] flex-shrink-0 z-10 flex items-center justify-center text-[#0A192F] font-black text-xs">02</div>
+                  <div><h3 class="text-lg font-black text-[#0A192F] mb-2">Integración Tecnológica Avanzada</h3><p class="text-slate-500 text-sm leading-relaxed">Desarrollo de un Hub Central de datos y agentes de IA para la gestión autónoma del ecosistema.</p></div>
+                </div>
+                <div class="flex gap-6">
+                  <div class="w-9 h-9 rounded-full bg-[#0A192F] flex-shrink-0 z-10 flex items-center justify-center text-[#2ECC71] font-black text-xs">03</div>
+                  <div><h3 class="text-lg font-black text-[#0A192F] mb-2">Expansión Global del Modelo</h3><p class="text-slate-500 text-sm leading-relaxed">Exportación de nuestras marcas y metodología a mercados internacionales como un holding consolidado.</p></div>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm">
+              <h3 class="text-xl font-black text-[#0A192F] mb-6">¿Quieres ser parte del holding?</h3>
+              <p class="text-slate-500 text-sm leading-relaxed mb-8">Estamos seleccionando activamente nuevos proyectos para integrar al ecosistema Green And Blue este trimestre.</p>
+              <div class="space-y-3 mb-8">
+                <div class="flex items-center gap-3 text-sm text-slate-600"><div class="w-2 h-2 bg-[#2ECC71] rounded-full flex-shrink-0"></div>Acceso a red de inversores y socios</div>
+                <div class="flex items-center gap-3 text-sm text-slate-600"><div class="w-2 h-2 bg-[#2ECC71] rounded-full flex-shrink-0"></div>Respaldo de marca y recursos compartidos</div>
+                <div class="flex items-center gap-3 text-sm text-slate-600"><div class="w-2 h-2 bg-[#2ECC71] rounded-full flex-shrink-0"></div>Mentoría de fundadores con visión de grupo</div>
+                <div class="flex items-center gap-3 text-sm text-slate-600"><div class="w-2 h-2 bg-[#2ECC71] rounded-full flex-shrink-0"></div>Sinergias comerciales entre unidades</div>
+              </div>
+              <a href="#" onclick="go('contact');return false;" class="block text-center bg-[#0A192F] text-white py-4 rounded-xl font-bold hover:bg-[#162a4a] transition-colors">Solicitar Información →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="footer-slot"></div>
+</div><!-- /ecosystem -->
+
+<!-- ══════════════════ CONTACT ══════════════════ -->
+<div id="page-contact" class="page">
+  <div class="pt-24 min-h-screen bg-slate-50">
+    <section class="py-20">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-20">
+          <div class="reveal">
+            <div class="text-xs font-bold text-[#2ECC71] uppercase tracking-[0.3em] mb-4">Puerta de Entrada</div>
+            <h1 class="text-4xl md:text-6xl font-black text-[#0A192F] mb-6 leading-tight">Inicia tu <span class="text-[#2ECC71]">Evolución</span></h1>
+            <p class="text-lg text-slate-500 mb-12 leading-relaxed max-w-lg">No buscamos simplemente vender servicios. Buscamos establecer alianzas estratégicas con empresarios que compartan nuestra visión de crecimiento estructural y sostenible.</p>
+            <div class="space-y-6">
+              <div class="flex gap-5 items-center">
+                <div class="w-12 h-12 rounded-2xl bg-white shadow-sm border border-slate-100 flex items-center justify-center text-[#0A192F] flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+                <div><div class="text-xs text-slate-400 font-bold uppercase tracking-wider mb-0.5">Email Estratégico</div><div class="text-base font-bold text-[#0A192F]">hola@greenandblue.com</div></div>
+              </div>
+              <div class="flex gap-5 items-center">
+                <div class="w-12 h-12 rounded-2xl bg-white shadow-sm border border-slate-100 flex items-center justify-center text-[#0A192F] flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.68 11a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.59 0H6.6a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 7.91a16 16 0 0 0 6.09 6.09l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+                <div><div class="text-xs text-slate-400 font-bold uppercase tracking-wider mb-0.5">WhatsApp / Línea Directa</div><div class="text-base font-bold text-[#0A192F]">+51 999 000 000</div></div>
+              </div>
+              <div class="flex gap-5 items-center">
+                <div class="w-12 h-12 rounded-2xl bg-white shadow-sm border border-slate-100 flex items-center justify-center text-[#0A192F] flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                <div><div class="text-xs text-slate-400 font-bold uppercase tracking-wider mb-0.5">Base de Operaciones</div><div class="text-base font-bold text-[#0A192F]">Hub Empresarial, Lima, Perú</div></div>
+              </div>
+            </div>
+            <div class="mt-10 p-6 rounded-2xl bg-[#0A192F] text-white">
+              <div class="flex gap-3 items-center mb-3"><div class="w-2 h-2 rounded-full bg-[#2ECC71] animate-pulse"></div><span class="text-xs font-bold uppercase tracking-widest text-[#2ECC71]">Estado del Ecosistema</span></div>
+              <h4 class="text-lg font-black mb-2">Abierto para Alianzas Q2 · 2026</h4>
+              <p class="text-slate-400 text-sm leading-relaxed">Estamos seleccionando activamente 3 nuevos proyectos para integrar al pilar de Soluciones Empresariales este trimestre.</p>
+            </div>
+            <div class="mt-8 p-6 rounded-2xl bg-white border border-slate-100">
+              <p class="text-xs text-slate-400 uppercase font-bold tracking-wider mb-4">Tiempo de respuesta</p>
+              <div class="flex items-center gap-3">
+                <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-[#2ECC71] rounded-full" style="width:85%"></div></div>
+                <span class="text-sm font-bold text-[#0A192F]">&lt; 24 horas</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-8 md:p-12 rounded-[3rem] shadow-xl shadow-slate-200/60 border border-slate-100 reveal">
+            <div class="flex items-center gap-3 mb-8">
+              <div class="w-10 h-10 bg-[#2ECC71]/10 rounded-xl flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#2ECC71]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+              <h2 class="text-2xl font-black text-[#0A192F]">Consulta de Pre-Admisión</h2>
+            </div>
+            <form id="contactForm" class="space-y-5" novalidate>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="space-y-2"><label class="text-xs font-bold text-slate-400 uppercase tracking-wider">Nombre Completo *</label><input id="f-name" type="text" placeholder="Ej. Juan Pérez" class="w-full px-5 py-3.5 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#2ECC71]/30 focus:border-[#2ECC71] transition-all text-slate-800 text-sm"/></div>
+                <div class="space-y-2"><label class="text-xs font-bold text-slate-400 uppercase tracking-wider">Email Corporativo *</label><input id="f-email" type="email" placeholder="juan@empresa.com" class="w-full px-5 py-3.5 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#2ECC71]/30 focus:border-[#2ECC71] transition-all text-slate-800 text-sm"/></div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="space-y-2"><label class="text-xs font-bold text-slate-400 uppercase tracking-wider">Empresa / Proyecto</label><input id="f-company" type="text" placeholder="Nombre de tu negocio" class="w-full px-5 py-3.5 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#2ECC71]/30 focus:border-[#2ECC71] transition-all text-slate-800 text-sm"/></div>
+                <div class="space-y-2"><label class="text-xs font-bold text-slate-400 uppercase tracking-wider">Pilar de Interés</label>
+                  <select id="f-pillar" class="w-full px-5 py-3.5 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#2ECC71]/30 focus:border-[#2ECC71] transition-all text-slate-800 text-sm appearance-none cursor-pointer">
+                    <option value="marketing">Marketing Estratégico</option>
+                    <option value="solutions">Soluciones Empresariales</option>
+                    <option value="ecosystem">Ecosistema G&amp;B</option>
+                    <option value="holding">Ingreso al Holding</option>
+                  </select>
+                </div>
+              </div>
+              <div class="space-y-2"><label class="text-xs font-bold text-slate-400 uppercase tracking-wider">Cuéntanos tu Visión *</label><textarea id="f-message" rows="4" placeholder="¿Cuál es tu principal desafío actual y dónde quieres estar en 3 años?" class="w-full px-5 py-3.5 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#2ECC71]/30 focus:border-[#2ECC71] transition-all text-slate-800 text-sm resize-none"></textarea></div>
+              <div class="flex items-start gap-3 p-4 bg-[#2ECC71]/5 rounded-2xl border border-[#2ECC71]/15">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#2ECC71] flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <p class="text-xs text-slate-600 leading-relaxed">Al enviar este formulario, tu perfil pasará por un filtro de admisión estructural previo a agendar la videollamada diagnóstica con nuestro equipo.</p>
+              </div>
+              <button id="submitBtn" type="submit" class="w-full bg-[#0A192F] text-white py-4 rounded-2xl font-bold text-base flex items-center justify-center gap-3 hover:bg-[#162a4a] transition-all disabled:opacity-70 group shadow-lg shadow-[#0A192F]/15 hover:-translate-y-0.5">
+                <span id="submitText">Enviar Solicitud Estratégica</span>
+                <svg id="submitIcon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+              <div id="successMsg" class="hidden p-6 bg-[#2ECC71]/10 border border-[#2ECC71]/30 rounded-2xl text-center">
+                <div class="w-14 h-14 bg-[#2ECC71] rounded-full flex items-center justify-center mx-auto mb-4"><svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+                <h3 class="font-black text-[#0A192F] text-lg mb-2">¡Solicitud enviada con éxito!</h3>
+                <p class="text-slate-500 text-sm">Nuestro equipo estratégico revisará tu perfil y te contactará en menos de 24 horas.</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="footer-slot"></div>
+</div><!-- /contact -->
+
+<!-- ══════════════════ TOAST ══════════════════ -->
+<div id="toast" class="fixed top-6 right-6 z-[999] bg-white border border-slate-200 shadow-2xl rounded-2xl px-6 py-4 flex items-center gap-3 text-sm font-medium text-slate-800" style="transform:translateX(130%);transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1)">
+  <div class="w-8 h-8 bg-[#2ECC71] rounded-xl flex items-center justify-center flex-shrink-0">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+  </div>
+  <div><div class="font-bold text-[#0A192F]">¡Enviado con éxito!</div><div class="text-xs text-slate-400">Te contactaremos en menos de 24h.</div></div>
+</div>
+
+<!-- ══════════════════ JAVASCRIPT ══════════════════ -->
+<script>
+var PAGES = ['home','marketing','solutions','ecosystem','contact'];
+var current = 'home';
+
+/* ── FOOTER HTML ── stored as a JS string to avoid template/Cloudflare issues */
+var FOOTER_HTML = '<footer class="bg-[#0A192F] text-white pt-20 pb-10"><div class="max-w-7xl mx-auto px-6"><div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16"><div><a href="#" onclick="go(\'home\');return false;" class="flex items-center gap-2.5 mb-6 w-fit"><div class="w-9 h-9 bg-[#2ECC71] rounded-xl flex items-center justify-center"><div class="w-3.5 h-3.5 bg-[#0A192F] rounded-full"></div></div><span class="text-xl font-black tracking-tight text-white">GREEN <span class="text-[#2ECC71]">AND</span> BLUE</span></a><p class="text-slate-400 text-sm leading-relaxed mb-6">Infraestructura digital y estratégica para empresarios que buscan evolucionar. La base de un ecosistema interconectado.</p><div class="flex gap-3"><a href="#" class="w-9 h-9 rounded-full border border-slate-700 flex items-center justify-center hover:bg-[#2ECC71] hover:border-[#2ECC71] transition-all group"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a><a href="#" class="w-9 h-9 rounded-full border border-slate-700 flex items-center justify-center hover:bg-[#2ECC71] hover:border-[#2ECC71] transition-all group"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a><a href="#" class="w-9 h-9 rounded-full border border-slate-700 flex items-center justify-center hover:bg-[#2ECC71] hover:border-[#2ECC71] transition-all group"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a></div></div><div><h4 class="font-black mb-6 text-white uppercase tracking-wider text-xs">Pilares</h4><ul class="space-y-3"><li><a href="#" onclick="go(\'marketing\');return false;" class="text-slate-400 hover:text-[#2ECC71] transition-colors text-sm">Marketing Estratégico</a></li><li><a href="#" onclick="go(\'solutions\');return false;" class="text-slate-400 hover:text-[#2ECC71] transition-colors text-sm">Soluciones Empresariales</a></li><li><a href="#" onclick="go(\'ecosystem\');return false;" class="text-slate-400 hover:text-[#2ECC71] transition-colors text-sm">Ecosistema G&amp;B</a></li><li><a href="#" onclick="go(\'ecosystem\');return false;" class="text-slate-400 hover:text-[#2ECC71] transition-colors text-sm">Unidades de Negocio</a></li></ul></div><div><h4 class="font-black mb-6 text-white uppercase tracking-wider text-xs">Empresa</h4><ul class="space-y-3"><li><a href="#" onclick="go(\'home\');return false;" class="text-slate-400 hover:text-[#2ECC71] transition-colors text-sm">Sobre Nosotros</a></li><li><a href="#" onclick="go(\'ecosystem\');return false;" class="text-slate-400 hover:text-[#2ECC71] transition-colors text-sm">Portafolio</a></li><li><a href="#" onclick="go(\'contact\');return false;" class="text-slate-400 hover:text-[#2ECC71] transition-colors text-sm">Unirse al Holding</a></li><li><a href="#" class="text-slate-400 hover:text-[#2ECC71] transition-colors text-sm">Blog Estratégico</a></li></ul></div><div><h4 class="font-black mb-6 text-white uppercase tracking-wider text-xs">Contacto</h4><ul class="space-y-4"><li class="flex items-center gap-3 text-slate-400 text-sm"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#2ECC71] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>hola@greenandblue.com</li><li class="flex items-center gap-3 text-slate-400 text-sm"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#2ECC71] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Hub Empresarial, Lima, Perú</li></ul></div></div><div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4"><p class="text-slate-500 text-xs">&copy; YEAR Green And Blue Holding S.A.C. Todos los derechos reservados.</p><div class="flex gap-6"><a href="#" class="text-slate-500 hover:text-white text-xs">Privacidad</a><a href="#" class="text-slate-500 hover:text-white text-xs">Términos</a><a href="#" class="text-slate-500 hover:text-white text-xs">Cookies</a></div></div></div></footer>';
+
+/* ── INJECT FOOTER ── */
+function injectFooters() {
+  var html = FOOTER_HTML.replace('YEAR', new Date().getFullYear());
+  var slots = document.querySelectorAll('.footer-slot');
+  for (var i = 0; i < slots.length; i++) {
+    slots[i].innerHTML = html;
+  }
+}
+
+/* ── ROUTER ── pure show/hide, zero async */
+function go(page) {
+  if (PAGES.indexOf(page) === -1) page = 'home';
+
+  for (var i = 0; i < PAGES.length; i++) {
+    var el = document.getElementById('page-' + PAGES[i]);
+    if (el) el.classList.remove('active');
+  }
+
+  var target = document.getElementById('page-' + page);
+  if (target) target.classList.add('active');
+
+  /* nav links */
+  var links = document.querySelectorAll('.nav-link[data-nav]');
+  for (var j = 0; j < links.length; j++) {
+    var isActive = links[j].getAttribute('data-nav') === page;
+    links[j].classList.toggle('text-[#2ECC71]', isActive);
+    links[j].classList.toggle('font-bold', isActive);
+    links[j].classList.toggle('text-slate-600', !isActive);
+  }
+
+  closeMobileMenu();
+  window.scrollTo(0, 0);
+  current = page;
+  syncNavbar();
+  setTimeout(initReveals, 80);
+}
+
+/* ── NAVBAR ── */
+function syncNavbar() {
+  var nb = document.getElementById('navbar');
+  var nt = document.getElementById('navText');
+  var scrolled = window.scrollY > 30;
+  var onHome = (current === 'home');
+
+  if (scrolled || !onHome) {
+    nb.classList.add('nav-glass');
+    nb.classList.remove('nav-clear');
+    nt.style.color = '';
+  } else {
+    nb.classList.remove('nav-glass');
+    nb.classList.add('nav-clear');
+    nt.style.color = 'white';
+  }
+}
+window.addEventListener('scroll', syncNavbar, { passive: true });
+
+/* ── MOBILE MENU ── */
+function toggleMenu() {
+  var m = document.getElementById('mobileMenu');
+  var isOpen = !m.classList.contains('hidden');
+  if (isOpen) { closeMobileMenu(); } else {
+    m.classList.remove('hidden'); m.classList.add('flex');
+    document.getElementById('iMenu').classList.add('hidden');
+    document.getElementById('iClose').classList.remove('hidden');
+  }
+}
+function closeMobileMenu() {
+  var m = document.getElementById('mobileMenu');
+  m.classList.add('hidden'); m.classList.remove('flex');
+  document.getElementById('iMenu').classList.remove('hidden');
+  document.getElementById('iClose').classList.add('hidden');
+}
+
+/* ── SCROLL REVEAL ── */
+var revObs;
+function initReveals() {
+  if (revObs) { revObs.disconnect(); }
+  revObs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+  var els = document.querySelectorAll('.reveal:not(.in)');
+  els.forEach(function(el) { revObs.observe(el); });
+}
+
+/* ── CONTACT FORM ── */
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  var name  = document.getElementById('f-name');
+  var email = document.getElementById('f-email');
+  var msg   = document.getElementById('f-message');
+  var valid = true;
+
+  [name, email, msg].forEach(function(f) { f.classList.remove('border-red-400'); f.classList.add('border-slate-200'); });
+  if (!name.value.trim())  { name.classList.add('border-red-400');  valid = false; }
+  if (!email.value.trim() || !/^\S+@\S+\.\S+$/.test(email.value)) { email.classList.add('border-red-400'); valid = false; }
+  if (!msg.value.trim())   { msg.classList.add('border-red-400');   valid = false; }
+  if (!valid) return;
+
+  var btn  = document.getElementById('submitBtn');
+  var text = document.getElementById('submitText');
+  var icon = document.getElementById('submitIcon');
+  btn.disabled = true;
+  text.textContent = 'Procesando solicitud...';
+  icon.style.display = 'none';
+
+  setTimeout(function() {
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('successMsg').classList.remove('hidden');
+    var toast = document.getElementById('toast');
+    toast.style.transform = 'translateX(0)';
+    setTimeout(function() { toast.style.transform = 'translateX(130%)'; }, 5000);
+    setTimeout(function() {
+      document.getElementById('contactForm').reset();
+      document.getElementById('contactForm').style.display = '';
+      document.getElementById('successMsg').classList.add('hidden');
+      btn.disabled = false; text.textContent = 'Enviar Solicitud Estratégica'; icon.style.display = '';
+    }, 8000);
+  }, 1600);
+});
+
+/* ── BOOT ── runs synchronously, no DOMContentLoaded needed */
+injectFooters();
+go('home');
+</script>
+</body>
+</html>
